@@ -1,0 +1,237 @@
+/* ---------- GLOBAL ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+body {
+  background-color: #e5e5e5;
+  overflow-x: hidden;
+}
+
+/* ---------- BANNER ---------- */
+.banner {
+  width: 100%;
+  min-height: 100vh;
+  background-image: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url("index1background.jpg");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+  width: 100%;
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.logo {
+  width: 100px;
+  margin-bottom: 10px;
+}
+
+/* Main nav styles */
+.navbar ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap; /* prevent breaking into multiple lines */
+  padding: 0;
+  margin: 0;
+  gap: 20px; /* spacing between links */
+  overflow-x: auto; /* allow horizontal scroll if needed */
+}
+
+.navbar ul li {
+  flex-shrink: 0; /* prevents items from shrinking on small screens */
+}
+
+.navbar ul li a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: bold;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.navbar ul li a:hover {
+  color: #00c853;
+}
+
+/* Keep it horizontal even on small screens */
+@media (max-width: 768px) {
+  .navbar ul {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+  }
+}
+
+/* ---------- CONTENT ---------- */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  padding: 20px;
+}
+
+.content h1 {
+  font-size: clamp(1.8rem, 5vw, 3.5rem);
+  margin-bottom: 15px;
+  line-height: 1.3;
+}
+
+.content p {
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+  max-width: 600px;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+/* ---------- BUTTONS ---------- */
+button {
+  width: 80%;
+  max-width: 220px;
+  padding: 12px 0;
+  margin: 10px 0;
+  border-radius: 25px;
+  border: 2px solid #007c1f;
+  background: transparent;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+span {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 100%;
+  width: 0;
+  background: #007c1f;
+  border-radius: 25px;
+  z-index: -1;
+  transition: width 0.5s;
+}
+
+button:hover span {
+  width: 100%;
+}
+
+button:hover {
+  border: none;
+  transform: scale(1.05);
+}
+
+/* ---------- SLIDER ---------- */
+main {
+  width: min(1200px, 90vw);
+  margin: 40px auto;
+}
+
+.slider {
+  --width: 200px;
+  --height: 120px;
+  --quantity: 6;
+
+  width: 100%;
+  height: var(--height);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  mask-image: linear-gradient(to right, transparent, #000 10% 90%, transparent);
+}
+
+.slider .list {
+  display: flex;
+  width: 100%;
+  min-width: calc(var(--width) * var(--quantity));
+  position: relative;
+}
+
+.slider .list .item {
+  width: var(--width);
+  height: var(--height);
+  position: absolute;
+  left: 100%;
+  animation: autoRun 25s linear infinite;
+  transition: filter 0.5s;
+  animation-delay: calc((25s / var(--quantity)) * (var(--position) - 1) - 25s)!important;
+}
+
+.slider .list .item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+@keyframes autoRun {
+  from { left: 100%; }
+  to { left: calc(var(--width) * -1); }
+}
+
+.slider:hover .item {
+  animation-play-state: paused!important;
+  filter: grayscale(1);
+}
+
+.slider .item:hover {
+  filter: grayscale(0);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .navbar ul {
+    flex-direction: column;
+  }
+
+  .navbar ul li {
+    margin: 8px 0;
+  }
+
+  .slider {
+    --width: 130px;
+    --height: 90px;
+    margin-top: 30px;
+  }
+
+  .content h1 {
+    font-size: 2rem;
+  }
+
+  .content p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    width: 80px;
+  }
+
+  .content h1 {
+    font-size: 1.5rem;
+  }
+
+  .slider {
+    --width: 100px;
+    --height: 70px;
+  }
+}

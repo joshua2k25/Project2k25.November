@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Announcements - La Salle Portal</title>
+
+  <!-- Icons + CSS -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="announcement.css">
+
+  <!-- Swiper CSS + JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">La Salle Portal</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="announcement.html" class="active">Announcements</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="announcement-section">
+    <h1>📢 Announcements</h1>
+
+    <!-- Swiper container -->
+    <div class="swiper mySwiper">
+      <div class="swiper-wrapper">
+        <!-- Each slide -->
+        <div class="swiper-slide">
+          <img src="announcement1.jpg" alt="Announcement 1">
+        </div>
+        <div class="swiper-slide">
+          <img src="announcement2.jpg" alt="Announcement 2">
+        </div>
+        <div class="swiper-slide">
+          <img src="announcement3.jpg" alt="Announcement 3">
+        </div>
+      </div>
+
+      <!-- Dots navigation -->
+      <div class="swiper-pagination"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 La Salle Portal. All rights reserved.</p>
+  </footer>
+
+  <!-- ✅ Swiper Script should be at the end -->
+  <script>
+    const swiper = new Swiper(".mySwiper", {
+      loop: true,
+      centeredSlides: true,
+      slidesPerView: 1.2,
+      spaceBetween: 30,
+      autoplay: {
+        delay: 3000,
+        disableOnInteraction: false,
+      },
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+      effect: "coverflow",
+      coverflowEffect: {
+        rotate: 0,
+        stretch: 0,
+        depth: 200,
+        modifier: 1,
+        slideShadows: false,
+      },
+    });
+  </script>
+
+</body>
+</html>

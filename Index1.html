@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>La Salle University – Interactive Campus Guide</title> 
+
+  <link rel="stylesheet" href="style1.css"> 
+</head>
+<!--PANG SEPARATE LANG, DONT MIND------------------------------------------------------------------------------------------------------------------------------------------------->
+
+<style>
+  body { margin:0; padding:0; }
+  #map { position:absolute; top:0; bottom:0; width:100%; }
+
+  :root { --sidebar-w: 320px; --accent:#0b6f4e; --bg:#0c2b20; --text:#fff; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin:0; font-family: system-ui, Arial, sans-serif; display:flex; background:#f3f5f4; overflow:hidden; }
+/*paras side bar*/
+.sidebar { 
+  width: var(--sidebar-w);
+  background: var(--bg);
+  color: var(--text);
+  display:flex; flex-direction:column;
+  border-right: 1px solid rgba(255,255,255,.08);
+  z-index: 2; 
+}
+/*la salle banner*/
+  .banner {
+    width:100%; height:160px;
+    position:relative;
+    background:#113b2d url('School.jpg') center/cover no-repeat;
+    display:flex; align-items:flex-end; padding:12px;
+  }
+/*search bar*/
+  .search { width:100%; }
+  .search input{
+    width:100%; padding:10px 12px;
+    border:0; border-radius:10px;
+    outline:none; font-size:14px;
+  }
+
+  /*search chat*/
+.chat-input {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-top: 1px solid #eee;
+  background: #fff;
+  gap: 8px;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  outline: none;
+  font-size: 14px;
+  background: #f8f8f8;
+  transition: border 0.2s, background 0.2s;
+}
+
+.chat-input input:focus {
+  border: 1px solid #0b6f4e;
+  background: #fff;
+}
+
+.chat-input button {
+  background: #0b6f4e; /* same green as header */
+  border: none;
+  color: white;
+  width: 44px;
+  height: 36px;
+  border-radius: 18px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.chat-input button:hover {
+  background: #095c3d;
+}
+/* categories sa mga section */
+  .group { padding:10px 12px; }
+  .title { font-size:14px; letter-spacing:.2px; opacity:.85; margin:8px 0 6px; }
+  .cat { display:flex; flex-direction:column; gap:8px; }
+  .cat button{
+    text-align:left; border:0; border-radius:12px; padding:10px 12px; font-size:14px;
+    background:rgba(255,255,255,.08); color:#fff; cursor:pointer;
+  }
+  .cat button:hover{ background:rgba(255,255,255,.16); }
+  .gallery-btn{ margin-top:8px; background:#094b36 !important; }
+
+  /* para buildings */
+  .subcats { display:none; flex-direction:column; gap:6px; margin-left:10px; margin-top:6px; }
+  .subcats button { background:rgba(255,255,255,.06); font-size:13px; padding:8px 12px; }
+
+  /* zoom */
+  .card{ position:absolute; right:16px; top:16px; width:320px; max-width:calc(100% - 32px); background:#fff; border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.15); overflow:hidden; display:none; z-index:2; }
+  .card img{ width:100%; height:160px; object-fit:cover; display:block; }
+  .card .pad{ padding:12px 14px; }
+  .card h3{ margin:0 0 6px; font-size:18px; }
+  .card p{ margin:0; color:#444; font-size:14px; line-height:1.35; }
+
+  .controls{ position:absolute; right:16px; bottom:16px; display:flex; flex-direction:column; gap:8px; z-index:2; }
+  .controls button{ width:44px; height:44px; border-radius:12px; border:0; font-size:20px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.18); background:#fff; }
+
+  .chat-btn{ position:absolute; left:16px; bottom:16px; width:56px; height:56px; border-radius:50%; display:grid; place-items:center; background:var(--accent); color:#fff; cursor:pointer; box-shadow:0 8px 22px rgba(0,0,0,.25); z-index:2; }
+
+  /* chatbot */
+  .chat-box{ position:absolute; right: 60px; bottom:84px; width:300px; height:360px; background:#fff; border-radius:14px; box-shadow:0 12px 30px rgba(0,0,0,.22); display:none; flex-direction:column; overflow:hidden; z-index:2; }
+  .chat-head{ background:var(--accent); color:#fff; padding:10px 12px; font-weight:600; }
+  .chat-body{ flex:1; overflow-y:auto; padding:10px; background:#fafafa; }
+  .msg { max-width: 75%; margin: 8px 0; padding: 10px 14px; border-radius: 16px; clear: both; word-wrap: break-word; }
+  /* user color chat */
+  .msg.user { background: #0084ff; color: white; float: right; border-bottom-right-radius: 4px; }
+
+  /* chatbot color chat*/
+  .msg.bot { background: #e5e5ea; color: black; float: left; border-bottom-left-radius: 4px; }
+
+  /* mga options sa chat, dapat green kay questions man */
+  .options { display:flex; flex-direction:column; gap:6px; margin-top:10px; }
+  .options button { padding:8px 12px; border:none; border-radius:18px; background:#00880b; color:#fff; cursor:pointer; text-align:left; }
+  .options button:hover { background:#005707; } /* kung e click ang options mao ning color mo gawas, dapat mas darker side sa options */
+
+  /* sidebar hide or unhide */
+  .sidebar { position: relative; transition: transform 0.3s ease; } 
+  .sidebar.hidden { transform: translateX(-100%); }
+
+    /* toogllllee */
+  .toggle-btn { position: absolute; top: 12px; left: 5px; width: 28px; height: 28px; border-radius: 50%; border: none; background: #ffffff; color: #0b6f4e; font-weight: 700; line-height: 28px; text-align: center; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.2); z-index: 3; }
+  .reopen-btn { position: fixed; top: 12px; left: 12px; width: 32px; height: 32px; display: none; place-items: center; border: none; border-radius: 50%; background: var(--accent); color: #fff; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.25); z-index: 3; font-size: 18px; }
+</style>
+</head>
+<body>
+
+<!--PANG SEPARATE LANG, DONT MIND------------------------------------------------------------------------------------------------------------------------------------------------->
+<aside class="sidebar">
+  <button class="toggle-btn" id="toggleSidebar">×</button>
+  <div class="banner" title="School banner">
+    <div class="search">
+      <input id="search" placeholder="Search by Name, Keyword, etc." />
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="title"></div>
+    <div class="cat">
+      <button id="catToggle" class="gallery-btn">Building by categories</button>
+      <div class="subcats" id="subcats">
+  <button data-cat="all" onclick="window.location.href='Allbuilding.html'">All</button>
+        <button data-cat="administrative" onclick="window.location.href='Administrative.html'">Administrative Offices</button>
+        <button data-cat="academic" onclick="window.location.href='Academic.html'">Academic Rooms</button>
+        <button data-cat="labs" onclick="window.location.href='Laboratories.html'">Laboratories</button>
+        <button data-cat="sports" onclick="window.location.href='Sports.html'">Sports / Event Facilities</button>
+        <button data-cat="services" onclick="window.location.href='Services.html'">Services</button>
+      </div>
+      <button class="gallery-btn" onclick="window.location.href='photosgallery.html'">
+  Photos & Galleries
+</button>
+    </div>
+  </div>
+
+  <div class="menu-section">
+    <div class="menu-title">Join Us</div>
+    <div class="menu-content">
+      <button class="submenu-btn">Lorem Ipsum</button>
+      <button class="submenu-btn">Lorem Ipsum</button>
+    </div>
+  </div>
+
+  <div class="menu-section">
+    <div class="menu-title">Settings</div>
+    <div class="menu-content">
+      <button class="submenu-btn">Preferences</button>
+    </div>
+  </div>
+</aside>
+
+<button class="reopen-btn" id="openSidebar" aria-label="Open sidebar">☰</button>
+
+<!-- 🌍 Replace Mapbox with Spline -->
+<div id="map" style="height: 100vh; width: 100%; margin: 0; padding: 0; overflow: hidden;">
+  <script type="module" src="https://unpkg.com/@splinetool/viewer@1.10.86/build/spline-viewer.js"></script>
+
+  <spline-viewer 
+    url="https://prod.spline.design/GAlOFnCfbblUOG2z/scene.splinecode"
+    style="width: 100%; height: 100vh; display: block; border: none;">
+  </spline-viewer>
+</div>
+
+<div class="card" id="infoCard">
+  <img src="" alt="Building" id="cardImg" />
+  <div class="pad">
+    <h3 id="cardTitle"></h3>
+    <p id="cardDesc"></p>
+  </div>
+</div>
+
+
+<div class="chat-btn" id="chatBtn">💬</div>
+<div class="chat-box" id="chatBox">
+  <div class="chat-head">AI Assistant</div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-input">
+    <input id="chatInput" placeholder="Type a message..." />
+    <button onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<script>
+// JSCRIPT
+catToggle.onclick = ()=> {
+  subcats.style.display = subcats.style.display === 'flex' ? 'none' : 'flex';
+};
+
+function showCard(title,img,desc){
+  document.getElementById('infoCard').style.display='block';
+  document.getElementById('cardTitle').innerText=title;
+  document.getElementById('cardImg').src=img;
+  document.getElementById('cardDesc').innerText=desc;
+}
+
+//sa chatbot
+const chatBtn = document.getElementById('chatBtn');
+const chatBox = document.getElementById('chatBox');
+const chatBody = document.getElementById('chatBody');
+
+chatBtn.onclick = () => {
+  chatBox.style.display = chatBox.style.display === 'flex' ? 'none' : 'flex';
+};
+
+function addMessage(sender, text) {
+  const msg = document.createElement('div');
+  msg.classList.add('msg', sender);
+  msg.innerText = text;
+  chatBody.appendChild(msg);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+function showOptions() {
+  const optionsDiv = document.createElement('div');
+  optionsDiv.classList.add('options');
+  const options = ["Admission Information", "Courses Offered", "Tuition Fees"];
+  options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.innerText = opt;
+    btn.onclick = () => handleOption(opt);
+    optionsDiv.appendChild(btn);
+  });
+  chatBody.appendChild(optionsDiv);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+//faq sa chatbot
+function handleOption(choice) {
+  addMessage('user', choice);
+
+  // If Admission is chosen, show admission faq
+  if (choice === "Admission Information") {
+    addMessage('bot', "Here are some common questions about Admission:");
+    showSubOptions([
+      { label: "What is Admission?", reply: "🎓 Admission means applying to join the school." },
+      { label: "When is it available?", reply: "📅 Admission is open from June to August." },
+      { label: "Do I need to pay?", reply: "💵 Yes, there’s a small application fee." }
+    ]);
+  }
+
+  //replies
+  if (choice === "Courses Offered") {
+    setTimeout(() => addMessage('bot', "📚 We offer IT, Business, and Engineering programs."), 500);
+  }
+
+  if (choice === "Tuition Fees") {
+    setTimeout(() => addMessage('bot', "💰 Tuition starts at $1,000 per semester with scholarships available."), 500);
+  }
+}
+
+// --- Show Sub Options ---
+function showSubOptions(options) {
+  const optionsDiv = document.createElement('div');
+  optionsDiv.classList.add('options');
+  options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.innerText = opt.label;
+    btn.onclick = () => {
+      addMessage('user', opt.label);
+      setTimeout(() => addMessage('bot', opt.reply), 500);
+    };
+    optionsDiv.appendChild(btn);
+  });
+  chatBody.appendChild(optionsDiv);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+//greetings
+window.onload = () => {
+  addMessage('bot', "Hello! 👋 What info do you want to know?");
+  showOptions();
+};
+
+//sidebar toggle
+const sidebar = document.querySelector(".sidebar");
+const toggleBtn = document.getElementById("toggleSidebar");
+const openBtn = document.getElementById("openSidebar");
+
+toggleBtn.addEventListener("click", () => {
+  sidebar.classList.add("hidden");
+  openBtn.style.display = "grid";
+});
+
+openBtn.addEventListener("click", () => {
+  sidebar.classList.remove("hidden");
+  openBtn.style.display = "none";
+});
+</script>
+
+</body>
+</html>

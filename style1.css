@@ -1,0 +1,376 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  display: flex;
+}
+
+.sidebar {
+  width: var(--sidebar-w);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(255,255,255, 0.08);
+  z-index: 2;
+
+  /* 🌿 Color Breathing Background */
+  background: linear-gradient(135deg, #043927, #006644, #00b86b, #043927);
+  background-size: 300% 300%;
+  animation: colorBreathing 6s ease-in-out infinite;
+  transition: all 0.3s ease;
+}
+
+@keyframes colorBreathing {
+  0% {
+    background-position: 0% 50%;
+    filter: brightness(1);
+  }
+  50% {
+    background-position: 100% 50%;
+    filter: brightness(1.3); /* gently brightens */
+  }
+  100% {
+    background-position: 0% 50%;
+    filter: brightness(1);
+  }
+}
+
+/* ✨ Animation for the gradient */
+@keyframes sidebarGradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+#school-banner {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+#search {
+  width: 100%;
+  padding: 5px;
+  margin-bottom: 15px;
+}
+
+#sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+#sidebar li {
+  cursor: pointer;
+  padding: 5px;
+  border-bottom: 1px solid #555;
+}
+
+#sidebar li:hover {
+  background: #066d4d;
+}
+
+/* 🗺️ Map Container */
+#map-container {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+#campus-map {
+  width: 100%;
+  height: 100vh;        
+  object-fit: cover;    
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+/* 🔴 Building Markers */
+.marker {
+  width: 20px;
+  height: 20px;
+  background: red;
+  border-radius: 50%;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1) translate(-50%, -50%); }
+  50% { transform: scale(1.2) translate(-50%, -50%); }
+  100% { transform: scale(1) translate(-50%, -50%); }
+}
+
+/* 🧭 Info Box */
+#info-box {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 250px;
+  background: white;
+  border: 1px solid #333;
+  padding: 10px;
+  display: none;
+}
+
+#info-box img {
+  width: 100%;
+}
+
+/* 🔍 Zoom Controls */
+#zoom-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+}
+
+#zoom-controls button {
+  font-size: 20px;
+  margin: 5px;
+  padding: 5px 10px;
+}
+
+/* 💬 Chat Button */
+#chatBtn {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background: green;
+  color: white;
+  padding: 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+/* 🧠 Chat Box */
+#chatBox {
+  position: absolute;
+  bottom: 70px;
+  left: 20px;
+  width: 280px;
+  height: 350px;
+  background: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.chat-head {
+  background: #0084ff;
+  color: white;
+  padding: 10px;
+  font-weight: bold;
+  text-align: center;
+}
+
+#chatBody {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  background: #f9f9f9;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-message {
+  max-width: 80%;
+  padding: 8px 12px;
+  border-radius: 15px;
+  font-size: 14px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.chat-message.user {
+  align-self: flex-end;
+  background: #0084ff;
+  color: white;
+  border-bottom-right-radius: 3px;
+}
+
+.chat-message.ai {
+  align-self: flex-start;
+  background: #e5e5ea;
+  color: black;
+  border-bottom-left-radius: 3px;
+}
+
+/* 📜 FAQ Buttons */
+.faq-btn {
+  display: block;
+  width: 100%;
+  margin: 5px 0;
+  padding: 8px;
+  background: #f1f1f1;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.faq-btn:hover {
+  background: #ddd;
+}
+
+.menu-section {
+  position: relative;
+  background: #03533a;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 15px 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  z-index: 0;
+  color: white;
+}
+
+/* 🌈 Always-visible Animated Gradient Border */
+.menu-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px; /* border thickness */
+  border-radius: 12px;
+  background: linear-gradient(90deg, #005031, #005031, #005031, #005031);
+  background-size: 300%;
+  mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: destination-out;
+  animation: borderFlow 4s linear infinite;
+  z-index: -1;
+}
+
+/* ✨ Soft glow on hover */
+.menu-section:hover {
+  box-shadow: 0 0 15px #00ff88, 0 0 25px #00ff88;
+  transition: box-shadow 0.3s ease;
+}
+
+/* 🔄 Flowing animation */
+@keyframes borderFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Titles */
+.menu-title {
+  font-weight: bold;
+  font-size: 15px;
+  color: #fff;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+/* Submenu Buttons */
+.submenu-btn {
+  display: block;
+  width: 100%;
+  background: #024b34 !important; 
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.submenu-btn:hover {
+  background: #000000; 
+}
+.gallery-btn {
+  position: relative;
+  margin-top: 8px;
+  background: #00a973 !important;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 0;
+  transition: box-shadow 0.3s ease;
+}
+
+.gallery-btn {
+  position: relative;
+  margin-top: 8px;
+  background: #00a973 !important;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 0;
+  transition: box-shadow 0.3s ease;
+}
+
+/* 🌈 Animated gradient border (clean edges, no black line) */
+.gallery-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px; /* thickness of the border */
+  border-radius: 12px;
+  background: linear-gradient(90deg, #005031, #005031, #005031, #005031);
+  background-size: 300%;
+  mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: destination-out;
+  animation: borderFlow 4s linear infinite;
+  z-index: -1;
+}
+
+/* 🎇 Hover glow effect */
+.gallery-btn:hover {
+  box-shadow: 0 0 15px #00ff88, 0 0 25px #00ff88;
+}
+
+/* 🔄 Flow animation */
+@keyframes borderFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.cat button:hover,
+.gallery-btn:hover,
+.submenu-btn:hover {
+  background: #353636 !important; 
+}
+
+.group {
+  padding: 8px 12px; /* reduce vertical padding */
+  margin-bottom: 6px; /* lessen space after group */
+}
+
+.menu-section {
+  margin-top: 6px; /* reduce space before each section */
+  margin-bottom: 6px; /* reduce space after */
+}
+
+.menu-content button {
+  margin: 4px 0; /* optional: tighten inside spacing */
+}

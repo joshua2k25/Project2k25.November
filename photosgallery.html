@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photos & Gallery</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+
+  body {
+    background-color: #0f2f24;
+    color: #fff;
+    overflow-x: hidden;
+  }
+
+  h1 {
+    text-align: center;
+    margin: 30px 0;
+    font-size: 2rem;
+    color: #fff;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  .photo {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .photo img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: transform 0.3s ease, filter 0.3s ease;
+  }
+
+  .photo:hover img {
+    transform: scale(1.05);
+    filter: brightness(85%);
+  }
+
+  /* Sidebar (Pop-up Info) */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    height: 100vh;
+    background: #10291e;
+    color: #fff;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+    padding: 30px;
+    transition: right 0.4s ease;
+    z-index: 10;
+  }
+
+  .sidebar.active {
+    right: 0;
+  }
+
+  .sidebar h2 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+  }
+
+  .sidebar p {
+    margin: 10px 0;
+    line-height: 1.5;
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 20px;
+    cursor: pointer;
+    background: #1e4b37;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 8px;
+    transition: 0.3s;
+  }
+
+  .close-btn:hover {
+    background: #2e6b4f;
+  }
+
+  /* Overlay when sidebar is active */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    z-index: 5;
+  }
+
+  .overlay.active {
+    display: block;
+  }
+
+    .back-btn {
+      display: block;
+      width: fit-content;
+      margin: 40px auto 80px;
+      padding: 12px 28px;
+      border: 2px solid #0b8a42;
+      color: #ffffff;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background-color: #0b8a42;
+      color: white;
+      box-shadow: 0 6px 15px rgba(11, 138, 66, 0.3);
+    }
+</style>
+</head>
+<body>
+
+<h1>📸 Photos & Galleries</h1>
+
+<div class="gallery">
+  <div class="photo" data-title="University Entrance" data-date="Posted: March 15, 2024" data-desc="The main entrance of La Salle University Ozamiz City, where students begin their Lasallian journey.">
+    <img src="https://images.unsplash.com/photo-1596495577886-d920f1fb7238?auto=format&fit=crop&w=800&q=80" alt="">
+  </div>
+
+  <div class="photo" data-title="IS Building" data-date="Posted: April 2, 2024" data-desc="The IS Building serves elementary and high school students, offering classrooms designed for creative and fun learning.">
+    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="">
+  </div>
+
+  <div class="photo" data-title="SJ Building" data-date="Posted: May 8, 2024" data-desc="The SJ Building houses various academic departments and provides a calm environment for studying and collaboration.">
+    <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80" alt="">
+  </div>
+
+  <div class="photo" data-title="University Grounds" data-date="Posted: May 21, 2024" data-desc="Green open spaces where students gather for activities, events, or simply to relax between classes.">
+    <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=800&q=80" alt="">
+  </div>
+
+  <div class="photo" data-title="Chapel Area" data-date="Posted: June 5, 2024" data-desc="The university chapel — a peaceful place for prayer and reflection within the bustling campus.">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTasYN6Qe32LBBuHnaCUZ7yr77etgLo7yojtg&s" alt="">
+  </div>
+
+    <div class="photo" data-title="University Entrance" data-date="Posted: March 15, 2024" data-desc="The main entrance of La Salle University Ozamiz City, where students begin their Lasallian journey.">
+    <img src="https://images.unsplash.com/photo-1596495577886-d920f1fb7238?auto=format&fit=crop&w=800&q=80" alt="">
+  </div>
+
+  <div class="photo" data-title="IS Building" data-date="Posted: April 2, 2024" data-desc="The IS Building serves elementary and high school students, offering classrooms designed for creative and fun learning.">
+    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="">
+  </div>
+
+  <div class="photo" data-title="SJ Building" data-date="Posted: May 8, 2024" data-desc="The SJ Building houses various academic departments and provides a calm environment for studying and collaboration.">
+    <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80" alt="">
+  </div>
+
+  <div class="photo" data-title="University Grounds" data-date="Posted: May 21, 2024" data-desc="Green open spaces where students gather for activities, events, or simply to relax between classes.">
+    <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=800&q=80" alt="">
+  </div>
+
+  <div class="photo" data-title="Chapel Area" data-date="Posted: June 5, 2024" data-desc="The university chapel — a peaceful place for prayer and reflection within the bustling campus.">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTasYN6Qe32LBBuHnaCUZ7yr77etgLo7yojtg&s" alt="">
+</div>
+
+  <div class="photo" data-title="Chapel Area" data-date="Posted: June 5, 2024" data-desc="The university chapel — a peaceful place for prayer and reflection within the bustling campus.">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTasYN6Qe32LBBuHnaCUZ7yr77etgLo7yojtg&s" alt="">
+</div>
+
+  <div class="photo" data-title="Chapel Area" data-date="Posted: June 5, 2024" data-desc="The university chapel — a peaceful place for prayer and reflection within the bustling campus.">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTasYN6Qe32LBBuHnaCUZ7yr77etgLo7yojtg&s" alt="">
+</div>
+
+<div class="overlay"></div>
+
+<div class="sidebar" id="sidebar">
+  <span class="close-btn" id="closeBtn">✕</span>
+  <h2 id="photoTitle"></h2>
+  <p id="photoDate"></p>
+  <p id="photoDesc"></p>
+</div>
+
+  <a href="Index1.html" class="back-btn">← Back to Main Site</a>
+
+
+
+<script>
+  const photos = document.querySelectorAll(".photo");
+  const sidebar = document.getElementById("sidebar");
+  const overlay = document.querySelector(".overlay");
+  const closeBtn = document.getElementById("closeBtn");
+
+  photos.forEach(photo => {
+    photo.addEventListener("click", () => {
+      const title = photo.getAttribute("data-title");
+      const date = photo.getAttribute("data-date");
+      const desc = photo.getAttribute("data-desc");
+
+      document.getElementById("photoTitle").innerText = title;
+      document.getElementById("photoDate").innerText = date;
+      document.getElementById("photoDesc").innerText = desc;
+
+      sidebar.classList.add("active");
+      overlay.classList.add("active");
+    });
+  });
+
+  closeBtn.addEventListener("click", () => {
+    sidebar.classList.remove("active");
+    overlay.classList.remove("active");
+  });
+
+  overlay.addEventListener("click", () => {
+    sidebar.classList.remove("active");
+    overlay.classList.remove("active");
+  });
+</script>
+
+</body>
+</html>

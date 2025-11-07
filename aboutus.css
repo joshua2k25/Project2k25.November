@@ -1,0 +1,87 @@
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f9f9f9;
+  color: #222;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: #00563F; /* La Salle dark green */
+  color: white;
+}
+header .logo {
+  font-weight: bold;
+  font-size: 20px;
+}
+header nav a {
+  margin-left: 25px;
+  text-decoration: none;
+  color: white;
+  font-size: 15px;
+}
+header nav a.active,
+header nav a:hover {
+  border-bottom: 2px solid #0b6f4e; /* La salle green */
+}
+
+
+.about {
+  text-align: center;
+  padding: 80px 20px 40px;
+}
+.about h4 {
+  color: #024b30;
+  letter-spacing: 2px;
+  font-size: 14px;
+}
+.about h1 {
+  font-size: 36px;
+  margin: 15px 0;
+}
+.about p {
+  color: #555;
+  font-size: 16px;
+}
+
+
+.team {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px 60px;
+  flex-wrap: wrap;
+}
+.member {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  flex: 1;
+  min-width: 250px;
+  max-width: 300px;
+  text-align: center;
+}
+.member img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+.member h3 {
+  color: #024b30;
+  margin: 10px 0 5px;
+}
+.member h2 {
+  font-size: 20px;
+  margin: 5px 0;
+}
+.member p {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.5;
+}
